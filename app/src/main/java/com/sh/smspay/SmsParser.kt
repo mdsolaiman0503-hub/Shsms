@@ -43,11 +43,11 @@ object SmsParser {
         if (brand == "bKash") {
             if (bLow.contains("received tk") || bLow.contains("cash in tk")) {
                 val amtM = Pattern.compile(
-                    "(?:received|cash in)\s+tk\s+([0-9,]+(?:\.[0-9]+)?)",
+                    "(?:received|cash in)\\s+tk\\s+([0-9,]+(?:\\.[0-9]+)?)",
                     Pattern.CASE_INSENSITIVE
                 ).matcher(body)
                 val trxM = Pattern.compile(
-                    "trxid\s+([A-Z0-9]{8,14})",
+                    "trxid\\s+([A-Z0-9]{8,14})",
                     Pattern.CASE_INSENSITIVE
                 ).matcher(body)
                 if (amtM.find() && trxM.find()) {
@@ -62,11 +62,11 @@ object SmsParser {
         if (brand == "Nagad") {
             if (bLow.contains("money received") || bLow.contains("cash-in received") || bLow.contains("cash in received")) {
                 val amtM = Pattern.compile(
-                    "amount:\s*tk\s*([0-9,]+(?:\.[0-9]+)?)",
+                    "amount:\\s*tk\\s*([0-9,]+(?:\\.[0-9]+)?)",
                     Pattern.CASE_INSENSITIVE
                 ).matcher(body)
                 val trxM = Pattern.compile(
-                    "txnid:\s*([A-Z0-9]{6,16})",
+                    "txnid:\\s*([A-Z0-9]{6,16})",
                     Pattern.CASE_INSENSITIVE
                 ).matcher(body)
                 if (amtM.find() && trxM.find()) {
