@@ -8,7 +8,7 @@ import android.provider.Telephony
 class SmsReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         if (intent.action == Telephony.Sms.Intents.SMS_RECEIVED_ACTION) {
-            val messages = Telephony.Sms.Intents.getMessagesFromIntent(intent)
+            val messages = Telephony.Sms.Intents.getMessagesFromIntent(intent) ?: return
             val grouped = mutableMapOf<String, StringBuilder>()
             for (sms in messages) {
                 val addr = sms.originatingAddress ?: ""
