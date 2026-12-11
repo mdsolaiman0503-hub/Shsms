@@ -31,7 +31,7 @@ class SmsMonitorService : Service() {
         val channelId = "sh_sms_pay_channel"
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val ch = NotificationChannel(channelId, "SH SMS AutoPay", NotificationManager.IMPORTANCE_LOW)
-            getSystemService(NotificationManager::class.java).createNotificationChannel(ch)
+            getSystemService(NotificationManager::class.java)?.createNotificationChannel(ch)
         }
         val notif: Notification = NotificationCompat.Builder(this, channelId)
             .setContentTitle("SH SMS AutoPay Active")
